@@ -1,0 +1,954 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday XYZ ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #fff0f5;
+    color: #4a1c2b;
+    overflow-x: hidden;
+}
+
+/* ---------- LOADING / OPENING ---------- */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff4f81, #ff8fab, #ffc2d1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    text-align: center;
+    transition: 1s;
+}
+
+#opening h1 {
+    color: white;
+    font-size: clamp(35px, 8vw, 70px);
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+#opening p {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.open-btn {
+    border: none;
+    background: white;
+    color: #ff3f78;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 10px 30px #9e1f48;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.08);
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758f, #ffb3c6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 5;
+    padding: 25px;
+}
+
+.small-title {
+    font-size: 20px;
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 10vw, 90px);
+    color: white;
+    margin: 10px 0;
+    text-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.hero h2 {
+    color: white;
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 400;
+}
+
+.hero p {
+    color: white;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* ---------- HEARTS ---------- */
+
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,.7);
+    animation: float 7s linear infinite;
+    font-size: 25px;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 2s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 4s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 1s; }
+.heart:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* ---------- SECTIONS ---------- */
+
+section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #d63362;
+}
+
+.section-subtitle {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.7;
+    color: #704050;
+}
+
+/* ---------- COUNTDOWN ---------- */
+
+.countdown-section {
+    background: white;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.time-box {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #ff4f81, #ff8fab);
+    color: white;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(214,51,98,.25);
+}
+
+.time-box span {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.time-box small {
+    font-size: 13px;
+}
+
+/* ---------- LETTER ---------- */
+
+.letter-section {
+    background: #fff0f5;
+}
+
+.letter {
+    max-width: 750px;
+    margin: 35px auto 0;
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(100,20,50,.12);
+    text-align: left;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.letter .signature {
+    text-align: right;
+    margin-top: 25px;
+    font-weight: bold;
+    color: #d63362;
+}
+
+/* ---------- FUNNY SECTION ---------- */
+
+.funny {
+    background: linear-gradient(135deg, #ffe5ec, #fff);
+}
+
+.jokes {
+    max-width: 850px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.joke {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.joke:hover {
+    transform: translateY(-8px) rotate(1deg);
+}
+
+.joke h3 {
+    color: #ff477e;
+    margin-bottom: 10px;
+}
+
+/* ---------- QUOTES ---------- */
+
+.quotes {
+    background: #d63362;
+    color: white;
+}
+
+.quotes .section-title {
+    color: white;
+}
+
+.quote {
+    max-width: 700px;
+    margin: 20px auto;
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ---------- PHOTO GALLERY ---------- */
+
+.gallery-section {
+    background: white;
+}
+
+.gallery {
+    max-width: 1000px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.gallery img:hover {
+    transform: scale(1.04) rotate(-1deg);
+}
+
+/* ---------- GIFT ---------- */
+
+.gift-section {
+    background: linear-gradient(135deg,#ff758f,#ffb3c6);
+    color: white;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    display: inline-block;
+    margin: 30px;
+    transition: .3s;
+    animation: shake 2s infinite;
+}
+
+.gift:hover {
+    transform: scale(1.15);
+}
+
+@keyframes shake {
+    0%,100% { transform: rotate(0); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+.secret-message {
+    display: none;
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    color: #5a2032;
+    padding: 35px;
+    border-radius: 25px;
+    line-height: 1.8;
+    animation: appear .8s;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ---------- FINAL ---------- */
+
+.final {
+    min-height: 70vh;
+    background: #2d0b19;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.final h1 {
+    font-size: clamp(40px,8vw,80px);
+    color: #ff8fab;
+}
+
+.final p {
+    font-size: 20px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+/* ---------- MUSIC BUTTON ---------- */
+
+.music-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    background: #d63362;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    background: #180710;
+    color: #ffb3c6;
+    padding: 25px;
+    text-align: center;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:600px) {
+
+    .letter {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .time-box {
+        width: 75px;
+        height: 75px;
+    }
+
+    .time-box span {
+        font-size: 23px;
+    }
+
+    .gallery img {
+        height: 240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING SCREEN -->
+
+<div id="opening">
+
+    <h1>Hey XYZ... ❤️</h1>
+
+    <p>
+        Gaurav has prepared something for you 👀
+    </p>
+
+    <button class="open-btn" onclick="openWebsite()">
+        Open Your Surprise 🎁
+    </button>
+
+</div>
+
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="heart">❤️</div>
+    <div class="heart">💗</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">💓</div>
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            22 August 🎂
+        </div>
+
+        <h1>Happy Birthday<br>XYZ ❤️</h1>
+
+        <h2>From your favourite headache...</h2>
+
+        <p>
+            Okay fine... your favourite person. 😌
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- COUNTDOWN -->
+
+<section class="countdown-section">
+
+    <h2 class="section-title">
+        The Big Day Is Coming 🎂
+    </h2>
+
+    <p class="section-subtitle">
+        Because apparently one birthday isn't enough reason
+        to celebrate you for an entire week. 😂❤️
+    </p>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>Days</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>Hours</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOVE LETTER -->
+
+<section class="letter-section">
+
+    <h2 class="section-title">
+        A Little Something From Me 💌
+    </h2>
+
+    <div class="letter">
+
+        <p>
+            Dear XYZ,
+        </p>
+
+        <br>
+
+        <p>
+            Happy Birthday to the person who somehow managed to
+            become such an important part of my life. ❤️
+        </p>
+
+        <p>
+            I don't know how you do it, but you can make me smile
+            even when I'm having the worst day. And somehow,
+            you can also annoy me in approximately 0.0003 seconds.
+            That's a talent, honestly. 😂
+        </p>
+
+        <p>
+            I hope this year brings you everything you've been
+            wishing for — happiness, success, beautiful memories,
+            and obviously... me. 😌
+        </p>
+
+        <p>
+            No matter how many birthdays come and go, I hope I
+            get to celebrate many more of them with you.
+        </p>
+
+        <p>
+            You deserve all the love, happiness and cake in the world.
+            Although I'm still expecting a piece of that cake. 🎂
+        </p>
+
+        <div class="signature">
+            With love,<br>
+            Gaurav ❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FUNNY SECTION -->
+
+<section class="funny">
+
+    <h2 class="section-title">
+        Important Birthday Facts 😂
+    </h2>
+
+    <div class="jokes">
+
+        <div class="joke">
+
+            <h3>Fact #1 🎂</h3>
+
+            <p>
+                You are officially one year older...
+                but don't worry, I won't tell anyone your age.
+                It's classified information. 🤫
+            </p>
+
+        </div>
+
+
+        <div class="joke">
+
+            <h3>Fact #2 😌</h3>
+
+            <p>
+                You are lucky to have me.
+                I accept payment in hugs, food and attention.
+            </p>
+
+        </div>
+
+
+        <div class="joke">
+
+            <h3>Fact #3 😂</h3>
+
+            <p>
+                You can have the last slice of cake today.
+                ONLY today. Don't get used to it.
+            </p>
+
+        </div>
+
+
+        <div class="joke">
+
+            <h3>Fact #4 ❤️</h3>
+
+            <p>
+                Scientists have confirmed that you're
+                approximately 73% more adorable on your birthday.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUOTES -->
+
+<section class="quotes">
+
+    <h2 class="section-title">
+        Because You're Special ❤️
+    </h2>
+
+    <div class="quote">
+        "Some people make your life better just by being in it."
+    </div>
+
+    <div class="quote">
+        "If I had to choose my favourite person again,
+        I'd still choose you."
+    </div>
+
+    <div class="quote">
+        "Life is better, funnier and a little crazier with you."
+    </div>
+
+</section>
+
+
+<!-- PHOTO GALLERY -->
+
+<section class="gallery-section">
+
+    <h2 class="section-title">
+        Our Little Memories 📸
+    </h2>
+
+    <p class="section-subtitle">
+        A few moments that deserve to be remembered forever. ❤️
+    </p>
+
+    <div class="gallery">
+
+        <!-- Replace these with your photos -->
+
+        <img src="photos/photo1.jpg" alt="Memory 1">
+
+        <img src="photos/photo2.jpg" alt="Memory 2">
+
+        <img src="photos/photo3.jpg" alt="Memory 3">
+
+        <img src="photos/photo4.jpg" alt="Memory 4">
+
+        <img src="photos/photo5.jpg" alt="Memory 5">
+
+        <img src="photos/photo6.jpg" alt="Memory 6">
+
+    </div>
+
+</section>
+
+
+<!-- GIFT -->
+
+<section class="gift-section">
+
+    <h2 class="section-title" style="color:white;">
+        I Have One More Thing... 🎁
+    </h2>
+
+    <p>
+        Click the gift.
+    </p>
+
+    <div class="gift" onclick="openGift()">
+        🎁
+    </div>
+
+    <div class="secret-message" id="secret">
+
+        <h2>Surprise! ❤️</h2>
+
+        <br>
+
+        <p>
+            XYZ, if you ever wonder how much you mean to me,
+            just remember this website exists because I spent
+            my time making something especially for you. 🥹
+        </p>
+
+        <br>
+
+        <p>
+            And yes...
+            I could have just sent "Happy Birthday".
+        </p>
+
+        <p>
+            But where's the fun in that? 😂
+        </p>
+
+        <br>
+
+        <p>
+            I hope your birthday is as beautiful,
+            crazy and amazing as you are.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <div>
+
+        <h1>Happy Birthday XYZ ❤️</h1>
+
+        <p>
+            Keep smiling. Keep being crazy.
+            And please don't ever change. 🥹
+        </p>
+
+        <p>
+            You are loved more than you know.
+        </p>
+
+        <p>
+            — Gaurav ❤️
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    Made with ❤️ by Gaurav for XYZ
+
+</footer>
+
+
+<script>
+
+/* ---------- OPEN WEBSITE ---------- */
+
+function openWebsite() {
+
+    document.getElementById("opening").style.opacity = "0";
+
+    setTimeout(function() {
+        document.getElementById("opening").style.display = "none";
+
+        document.getElementById("music").play().catch(() => {});
+
+    }, 1000);
+}
+
+
+/* ---------- MUSIC ---------- */
+
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    let music = document.getElementById("music");
+
+    if (musicPlaying) {
+
+        music.pause();
+
+        musicPlaying = false;
+
+    } else {
+
+        music.play();
+
+        musicPlaying = true;
+
+    }
+}
+
+
+/* ---------- COUNTDOWN ---------- */
+
+function updateCountdown() {
+
+    let now = new Date();
+
+    let year = now.getFullYear();
+
+    let birthday = new Date(year, 7, 22, 0, 0, 0);
+
+    /* If birthday has passed, use next year */
+
+    if (now > birthday) {
+
+        birthday = new Date(year + 1, 7, 22, 0, 0, 0);
+
+    }
+
+    let difference = birthday - now;
+
+    let days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    let hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    let minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    let seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").innerText =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+}
+
+setInterval(updateCountdown, 1000);
+
+updateCountdown();
+
+
+/* ---------- GIFT ---------- */
+
+function openGift() {
+
+    let message = document.getElementById("secret");
+
+    if (message.style.display === "block") {
+
+        message.style.display = "none";
+
+    } else {
+
+        message.style.display = "block";
+
+        createConfetti();
+
+    }
+
+}
+
+
+/* ---------- CONFETTI ---------- */
+
+function createConfetti() {
+
+    for (let i = 0; i < 80; i++) {
+
+        let confetti = document.createElement("div");
+
+        confetti.innerHTML = "❤️";
+
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-20px";
+        confetti.style.fontSize =
+            Math.random() * 20 + 10 + "px";
+
+        confetti.style.zIndex = "9999";
+
+        document.body.appendChild(confetti);
+
+        let duration = Math.random() * 3 + 2;
+
+        confetti.animate(
+            [
+                {
+                    transform: "translateY(0) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                    "translateY(110vh) rotate(720deg)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: duration * 1000,
+                easing: "linear"
+            }
+        );
+
+        setTimeout(() => {
+            confetti.remove();
+        }, duration * 1000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
